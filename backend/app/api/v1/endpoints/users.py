@@ -15,7 +15,7 @@ async def read_users(session: AsyncSession = Depends(get_session)):
     result = await session.execute(select(User))
     return result.scalars().all()
 
-@router.post("/users", response_model=UserRead, status_code=201)
+@router.post("/", response_model=UserRead, status_code=201)
 async def create_user(
     user: UserCreate,
     session: AsyncSession = Depends(get_session)
