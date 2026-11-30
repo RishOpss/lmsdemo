@@ -9,10 +9,42 @@
 <body>
   <header class="topbar">
     <h1>LMS Users</h1>
-    <button id="refresh" type="button">Refresh</button>
+    <div>
+      <button id="refresh" type="button">Refresh</button>
+      <button id="open-form" type="button">+ Add User</button>
+    </div>
   </header>
 
   <main>
+    <div id="create-form" class="create-form" hidden>
+      <h2>Create User</h2>
+      <form id="user-form">
+        <label>Username
+          <input id="f-username" name="username" required minlength="3" maxlength="50" />
+        </label>
+        <label>Email
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="100" />
+        </label>
+        <label>Phone
+          <input id="f-phone" name="phone_number" autocomplete="tel" required maxlength="15" />
+        </label>
+        <label>Password
+          <input id="f-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" />
+        </label>
+        <label>Role
+          <select id="f-role" name="role" required>
+            <option value="student">Student</option>
+            <option value="instructor">Instructor</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Create</button>
+          <button type="button" id="cancel-form">Cancel</button>
+        </div>
+      </form>
+    </div>
+
     <div class="controls">
       <input id="search" type="search" placeholder="Search username, email, phone…" aria-label="Search users" />
       <select id="role" aria-label="Filter by role">
