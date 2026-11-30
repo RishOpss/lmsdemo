@@ -9,6 +9,10 @@ const els = {
   role: document.getElementById("role"),
   count: document.getElementById("count"),
   refresh: document.getElementById("refresh"),
+  openForm: document.getElementById("open-form"),
+  createForm: document.getElementById("create-form"),
+  userForm: document.getElementById("user-form"),
+  cancelForm: document.getElementById("cancel-form"),
 };
 
 let users = [];
@@ -89,5 +93,33 @@ document.querySelectorAll("th").forEach((th) =>
 els.search.addEventListener("input", render);
 els.role.addEventListener("change", render);
 els.refresh.addEventListener("click", loadUsers);
+
+// --- Create-user form ---
+els.openForm.addEventListener("click", () => {
+  els.createForm.hidden = false;
+  els.userForm.reset();
+});
+els.cancelForm.addEventListener("click", () => { els.createForm.hidden = true; });
+els.userForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(els.userForm).entries());
+  els.createForm.hidden = true;
+  setStatus("Creating user…");
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Server ${res.status}`);
+    }
+    setStatus("");
+    loadUsers();
+  } catch (err) {
+    setStatus(`Could not create user. ${err.message}`, true);
+  }
+});
 
 loadUsers();
