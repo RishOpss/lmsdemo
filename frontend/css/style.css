@@ -29,3 +29,12 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); 
 .badge { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
 .badge.admin { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
 .badge.student { background: color-mix(in srgb, #16a34a 15%, transparent); color: #16a34a; }
+
+/* --- Create-user form --- */
+.create-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+.create-form h2 { margin: 0 0 16px; font-size: 18px; }
+#create-form form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+#create-form form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 500; }
+#create-form form label input,
+#create-form form label select { width: 100%; }
+.form-actions { grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 4px; }
