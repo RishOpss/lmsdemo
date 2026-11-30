@@ -36,3 +36,11 @@ htmlcov/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Added by Euron Code
+.euron/cache/
+.euron/knowledge/
+.euron/security/
+.euron/settings.local.json
+.euron
+EURON.md
